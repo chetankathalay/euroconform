@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Videos | EuroConform Affirma</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f8fc;
+            color: #1b2a49;
+        }
+
+        /* =========================
+           NAVIGATION BAR
+        ========================== */
+
+        .navbar {
+            background-color: #123b63;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            margin-right: 40px;
+        }
+
+        .logo img {
+            height: 55px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 27px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links li a:hover {
+            background-color: #1d5a8f;
+        }
+
+        /* =========================
+           PAGE HEADER
+        ========================== */
+
+        .page-header {
+            background: linear-gradient(
+                135deg,
+                #123b63,
+                #1d5a8f
+            );
+
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+        }
+
+        /* =========================
+           VIDEO CONTENT
+        ========================== */
+
+        .content {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
+
+        .video-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,0.10);
+        }
+
+        .video-section h2 {
+            color: #123b63;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .video-description {
+            text-align: center;
+            color: #444;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+     /* =========================
+   YOUTUBE VIDEO PLAYER
+========================== */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background-color: #123b63;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .logo {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li a {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .video-section {
+                padding: 20px;
+            }
+
+            .video-section h2 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    
+
+<nav class="navbar">
+
+        <div class="logo">
+
+            <a href="index.html">
+
+                
+ <img src="D:\PERSONAL\EUROCONFORM AFFIRMA ALL DOCUMENTS\WEBSITE\CHAT GPT WEBSITE\eca-logo.png">
+   
+   
+
+
+            </a>
+
+        </div>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="consulting.html">Consulting</a>
+            </li>
+
+            <li>
+                <a href="training.html">Training</a>
+            </li>
+
+            <li>
+                <a href="courses.html">Courses</a>
+            </li>
+
+            <li>
+                <a href="books.html">Books</a>
+            </li>
+
+            <li>
+                <a href="videos.html">Videos</a>
+            </li>
+
+            <li>
+                <a href="contact.html">Contact Us</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- =========================
+         PAGE HEADER
+    ========================== -->
+
+    <header class="page-header">
+
+        <h1>Videos</h1>
+
+        <p>
+            Learn more about CE Marking and Product Compliance
+        </p>
+
+    </header>
+
+
+    <!-- =========================
+         VIDEO CONTENT
+    ========================== -->
+
+    <main class="content">
+
+        <section class="video-section">
+
+            <h2>CE Marking Video</h2>
+
+            <p class="video-description">
+
+                This video briefly describes how to achieve CE marking
+                for your product and what are the essential steps.
+
+            </p>
+
+
+         
+
+            
+
+
+<div class="video-container">
+    <iframe
+        src="https://www.youtube.com/embed/WBIk51nqCG4"
+        title="CE Marking Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+    </iframe>
+</div>
+
+<div style="margin-top: 40px;">
+
+            <h2>Risk Assessment Video</h2>
+
+            <p class="video-description">
+
+                This video briefly describes the crucial procedure of Risk Assessment which is mandatory for CE Marking.
+
+            </p>
+
+<div class="video-container">
+    <iframe
+        src="D:\PERSONAL\CONSULTANCY AND COURSES\SEMINAR\CETE COURSES\CE_MARK_LATEST\CE LATEST\FOR YOUTUBE\RISK ASSESSMENT FOR YOUTUBE LO RESOLUTION.mp4"
+        title="Risk Assessment Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+    </iframe>
+</div>
+
+
+
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            © 2026 EuroConform Affirma. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
+```

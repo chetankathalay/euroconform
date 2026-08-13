@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | EuroConform Affirma</title>
+
+  <style>
+    :root{
+      --blue:#0b62a6;
+      --blue-dark:#075493;
+      --text:#4b4b4b;
+      --line:#d8d8d8;
+      --light:#f7f9fc;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    html{scroll-behavior:smooth}
+
+    body{
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:#fff;
+      line-height:1.65;
+    }
+
+    a{text-decoration:none;color:inherit}
+
+    .top-line{
+      height:4px;
+      background:var(--blue);
+      width:100%;
+    }
+
+    .container{
+      width:min(1100px,92%);
+      margin:auto;
+    }
+
+    /* ================= HEADER ================= */
+    header{background:#fff}
+
+    .navbar{
+      min-height:100px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:30px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      min-width:285px;
+    }
+
+    .logo-mark{
+      width:76px;
+      height:76px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-right:8px;
+    }
+
+    .logo-mark::before,
+    .logo-mark::after{
+      content:"";
+      position:absolute;
+      border:4px solid var(--blue);
+      border-right-color:transparent;
+      border-radius:50%;
+      transform:rotate(180deg);
+    }
+
+    .logo-mark::before{
+      width:62px;
+      height:62px;
+    }
+
+    .logo-mark::after{
+      width:48px;
+      height:48px;
+    }
+
+    .logo-mark span{
+      position:relative;
+      z-index:2;
+      color:#e52b28;
+      font-family:Georgia,serif;
+      font-size:25px;
+      font-weight:bold;
+      background:#fff;
+      padding:2px;
+    }
+
+    .logo-text{
+      color:#315fc0;
+      font-size:25px;
+      line-height:1.05;
+      font-weight:700;
+    }
+
+    .logo-text span{display:block}
+
+    nav ul{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:24px;
+      list-style:none;
+    }
+
+    nav li{position:relative}
+
+    nav a{
+      display:block;
+      color:#075aa0;
+      font-size:14px;
+      padding:12px 0;
+      white-space:nowrap;
+    }
+
+    nav a:hover{color:#222}
+
+    nav a.active{
+      color:#222;
+      border-bottom:2px solid #333;
+    }
+
+    .has-dropdown > a::after{
+      content:" ▾";
+      font-size:11px;
+    }
+
+    .dropdown{
+      position:absolute;
+      top:100%;
+      left:50%;
+      transform:translateX(-50%);
+      min-width:210px;
+      background:#fff;
+      box-shadow:0 8px 20px rgba(0,0,0,.15);
+      border-top:3px solid var(--blue);
+      display:none;
+      z-index:50;
+    }
+
+    .has-dropdown:hover .dropdown{display:block}
+
+    .dropdown a{
+      padding:12px 18px;
+      border-bottom:1px solid #eee;
+      text-align:center;
+    }
+
+    .dropdown a:hover{
+      background:#f4f8fc;
+      color:var(--blue);
+    }
+
+    /* ================= PAGE TITLE ================= */
+    .page-title{
+      padding:42px 20px 28px;
+      text-align:center;
+    }
+
+    .page-title h1{
+      color:#075aa0;
+      font-size:31px;
+      font-weight:500;
+    }
+
+    .title-line{
+      width:90px;
+      height:3px;
+      background:var(--blue);
+      margin:15px auto 0;
+    }
+
+    /* ================= ABOUT CONTENT ================= */
+    .about-content{
+      padding-bottom:50px;
+    }
+
+    .intro{
+      text-align:center;
+      max-width:900px;
+      margin:0 auto 35px;
+    }
+
+    .intro h2{
+      color:#075aa0;
+      font-size:25px;
+      font-weight:500;
+      margin-bottom:12px;
+    }
+
+    .intro h3{
+      color:#075aa0;
+      font-size:21px;
+      margin-bottom:15px;
+      font-weight:600;
+    }
+
+    .intro p{
+      font-size:15px;
+      line-height:1.8;
+    }
+
+    .content-section{
+      margin:30px auto;
+      max-width:1000px;
+    }
+
+    .section-heading{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:20px;
+    }
+
+    .section-heading::before,
+    .section-heading::after{
+      content:"";
+      height:1px;
+      background:var(--line);
+      flex:1;
+    }
+
+    .section-heading h2{
+      color:#075aa0;
+      font-size:25px;
+      font-weight:500;
+      white-space:nowrap;
+    }
+
+    .content-section p{
+      font-size:14.5px;
+      line-height:1.8;
+      margin-bottom:15px;
+    }
+
+    .content-section ul{
+      margin:10px 0 20px 28px;
+    }
+
+    .content-section li{
+      font-size:14.5px;
+      line-height:1.75;
+      margin-bottom:6px;
+      padding-left:4px;
+    }
+
+    .content-section li::marker{
+      color:var(--blue);
+    }
+
+    .directive-box{
+      background:#f7f9fc;
+      border-left:5px solid var(--blue);
+      padding:20px 25px;
+      margin-top:18px;
+    }
+
+    .directive-box ul{
+      margin-bottom:0;
+    }
+
+    .book-list{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+      margin-top:22px;
+    }
+
+    .book-item{
+      border:1px solid #e0e0e0;
+      padding:22px;
+      text-align:center;
+      background:#fff;
+      box-shadow:0 2px 8px rgba(0,0,0,.04);
+    }
+
+    .book-item h3{
+      color:#075aa0;
+      font-size:16px;
+      line-height:1.35;
+      margin-bottom:12px;
+    }
+
+    .book-item p{
+      font-size:13.5px;
+      line-height:1.7;
+      margin-bottom:0;
+    }
+
+    .course-list{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:25px;
+      margin-top:20px;
+    }
+
+    .course-item{
+      background:var(--blue);
+      color:#fff;
+      padding:25px;
+      text-align:center;
+    }
+
+    .course-item h3{
+      font-size:18px;
+      margin-bottom:12px;
+    }
+
+    .course-item p{
+      font-size:13.5px;
+      line-height:1.75;
+      margin:0;
+    }
+
+    .contact-box{
+      margin-top:35px;
+      background:#f7f9fc;
+      border-top:2px solid var(--blue);
+      padding:25px;
+      text-align:center;
+    }
+
+    .contact-box h2{
+      color:#075aa0;
+      font-size:23px;
+      margin-bottom:12px;
+      font-weight:500;
+    }
+
+    .contact-box p{
+      margin:8px 0;
+      color:#5f8ed7;
+    }
+
+    .contact-box a{
+      color:#075aa0;
+      font-weight:600;
+    }
+
+    /* ================= FOOTER ================= */
+    footer{
+      background:var(--blue);
+      color:#fff;
+      padding:22px 15px;
+    }
+
+    .footer-links{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .footer-links a{
+      font-size:13px;
+    }
+
+    .footer-links a:hover{text-decoration:underline}
+
+    /* ================= MOBILE ================= */
+    .mobile-menu{
+      display:none;
+      border:0;
+      background:transparent;
+      color:var(--blue);
+      font-size:30px;
+      cursor:pointer;
+    }
+
+    @media(max-width:1000px){
+      .navbar{
+        flex-wrap:wrap;
+        padding:12px 0;
+      }
+
+      nav ul{
+        gap:15px;
+        flex-wrap:wrap;
+      }
+
+      .logo{min-width:250px}
+      .logo-text{font-size:21px}
+
+      .book-list{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:760px){
+      .navbar{min-height:auto}
+
+      .mobile-menu{display:block}
+
+      nav{
+        width:100%;
+        display:none;
+      }
+
+      nav.open{display:block}
+
+      nav ul{
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        border-top:1px solid #eee;
+        padding-top:8px;
+      }
+
+      nav a{
+        text-align:center;
+        padding:10px;
+      }
+
+      .dropdown{
+        position:static;
+        transform:none;
+        width:100%;
+        box-shadow:none;
+      }
+
+      .has-dropdown:hover .dropdown{display:none}
+      .has-dropdown.open .dropdown{display:block}
+
+      .page-title{
+        padding-top:30px;
+      }
+
+      .page-title h1{
+        font-size:26px;
+      }
+
+      .section-heading h2{
+        font-size:21px;
+      }
+
+      .section-heading{
+        gap:10px;
+      }
+
+      .course-list{
+        grid-template-columns:1fr;
+      }
+
+      .content-section{
+        width:94%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-line"></div>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header>
+    <div class="container navbar">
+
+      <a href="index.html" class="logo" aria-label="EuroConform Affirma Home">
+      <img src="D:\PERSONAL\EUROCONFORM AFFIRMA ALL DOCUMENTS\WEBSITE\CHAT GPT WEBSITE\eca-logo.png">
+
+ 
+        <div class="logo-text">
+          <span>EUROCONFORM</span>
+          <span>AFFIRMA</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+
+      <nav id="mainNav">
+        <ul>
+          <!-- No target="_blank": all links open in the SAME TAB -->
+          <li><a href="index.html">Home</a></li>
+
+          <!-- ACTIVE ABOUT PAGE -->
+          <li><a class="active" href="about.html">About</a></li>
+
+          <li class="has-dropdown">
+            <a href="training-courses.html">Training Courses</a>
+            <div class="dropdown">
+              <a href="ce-marking-course.html">CE Marking Course</a>
+              <a href="emc-design-course.html">EMC Testing &amp; Design</a>
+            </div>
+          </li>
+
+          <li><a href="books.html">Books</a></li>
+
+          <li><a href="ce-consulting.html">CE Consulting</a></li>
+
+          <li class="has-dropdown">
+            <a href="contact.html">Contact Us</a>
+            <div class="dropdown">
+              <a href="contact.html">Contact Information</a>
+              <a href="contact.html#enquiry">Send an Enquiry</a>
+            </div>
+          </li>
+
+          <li class="has-dropdown">
+            <a href="#">More</a>
+            <div class="dropdown">
+              <a href="downloads.html">Downloads</a>
+              <a href="videos.html">Videos</a>
+              <a href="clientele.html">Clientele</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= PAGE TITLE ================= -->
+  <section class="page-title">
+    <h1>About EuroConform Affirma</h1>
+    <div class="title-line"></div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <main class="about-content">
+
+    <section class="intro container">
+    
+      <h3>EuroConform Affirma Consulting: Your Partner in Business Growth</h3>
+
+      <p>
+        At EuroConform Affirma Consulting, we are committed to helping businesses
+        to achieve CE Marking for their products and expand their business to the
+        European Union - a humongous market with over 500 million consumers.
+        Our expertise of 27 years in CE Marking, EMC testing, Safety testing and
+        Training provides comprehensive services, which include Consulting,
+        Book &amp; publications and Training courses.
+      </p>
+    </section>
+
+    <!-- CONSULTING -->
+    <section class="content-section container">
+
+      <div class="section-heading">
+        <h2>CONSULTING</h2>
+      </div>
+
+      <ul>
+        <li>Identification of applicable EU laws (called directives)</li>
+        <li>Identification applicable European or "EN" standards.</li>
+        <li>Design tips for EMC, Electrical safety and Mechanical Safety</li>
+        <li>Identifying test labs</li>
+        <li>Risk assessment and related documentation</li>
+        <li>Technical documentation in support of CE</li>
+        <li>Providing CE certificate.</li>
+      </ul>
+
+      <p><strong>We specialize in the following directives:</strong></p>
+
+      <div class="directive-box">
+        <ul>
+          <li>Electromagnetic Compatibility directive (EMCD)</li>
+          <li>Low voltage directive (LVD)</li>
+          <li>Machinery directive (MD)</li>
+          <li>RoHS directive</li>
+        </ul>
+      </div>
+
+      <p style="margin-top:22px;">
+        We work closely with our clients to understand their unique needs and
+        develop customized solutions that drive results. Whether you're a startup
+        or an established business, we have the expertise and experience to take
+        your business.
+      </p>
+    </section>
+
+    <!-- BOOKS AND PUBLICATIONS -->
+    <section class="content-section container">
+
+      <div class="section-heading">
+        <h2>BOOKS AND PUBLICATIONS</h2>
+      </div>
+
+      <p>
+        Euconform Affirma is not just a consulting firm as we also believe in
+        upgrading knowledge of our clients through various publications and
+        training courses. In this way we enable them to develop a thorough
+        understanding of the subject. This not only helps to clear their doubts
+        but also enables them to approach CE marking boldly and confidently.
+      </p>
+
+      <p>
+        As a part of this endeavour, we have published for you the following
+        books, which you can directly purchase from here:
+      </p>
+
+      <div class="book-list">
+
+        <article class="book-item">
+          <h3>
+            CE Marking - Of Electrical &amp; Electronic Products
+          </h3>
+          <p>
+            A book that enables the reader to develop a comprehensive understanding
+            of the CE process, the directives, test methodologies, risk assessment,
+            technical documentation and much more.
+          </p>
+        </article>
+
+        <article class="book-item">
+          <h3>
+            A Practical Approach to Electromagnetic Compatibility
+          </h3>
+          <p>
+            This book enables the reader to develop a detailed understanding of
+            EMI/EMC, the EMC standards, EMC test methodologies, EMC design
+            methodologies and enables the reader to develop a product that complies
+            with tests with minimum of iterations.
+          </p>
+        </article>
+
+        <article class="book-item">
+          <h3>
+            A Compliance Guide to Electrical Safety
+          </h3>
+          <p>
+            A book that guides the reader to develop a product compliant with the
+            LVD. It explains various safety concepts, design principles, test
+            methodologies and risk assessment.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TRAINING COURSES -->
+    <section class="content-section container">
+
+      <div class="section-heading">
+        <h2>TRAINING COURSES</h2>
+      </div>
+
+      <p>
+        We also organize the following training courses to provide practical
+        knowledge of CE Marking:
+      </p>
+
+      <div class="course-list">
+
+        <article class="course-item">
+          <h3>CE Marking Course</h3>
+          <p>
+            A one day on-line course that is designed to provide comprehensive
+            information on CE Marking, understanding European laws and directives,
+            routes to CE Marking, risk assessment procedures and technical
+            documentation.
+          </p>
+        </article>
+
+        <article class="course-item">
+          <h3>EMC Testing and Design Aspects Course</h3>
+          <p>
+            As the name suggests, this course is primarily aimed to enable the
+            participant to understand the complex subject of EMI/EMC. It provides
+            detailed and comprehensive information on EMI phenomenon, EMC standards,
+            EMC test methodologies and EMC design methodologies. Mode is online
+            and duration is 2 days.
+          </p>
+        </article>
+
+      </div>
+
+      <p style="margin-top:22px;">
+        In addition, we can also conduct tailormade courses to suit your specific
+        product needs.
+      </p>
+
+      <p>
+        Please click the corresponding links at the top of the page for details.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="content-section container">
+      <div class="contact-box">
+        <h2>For All Your Consulting Needs</h2>
+
+        <p>
+          For all your consulting needs, books and training courses, you can
+          contact us directly at:
+        </p>
+
+        <p>
+          <a href="mailto:courses@euroaffirm.com">courses@euroaffirm.com</a>
+          &nbsp;|&nbsp;
+          <a href="mailto:euroaffirma@gmail.com">euroaffirma@gmail.com</a>
+          &nbsp;|&nbsp;
+          <a href="mailto:chetankathalay@gmail.com">chetankathalay@gmail.com</a>
+        </p>
+
+        <p>
+          DM / Call:
+          <a href="tel:+918999825887">+91 8999825887</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="training-courses.html">Training courses</a>
+      <a href="books.html">Books</a>
+      <a href="ce-consulting.html">CE Consulting</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="videos.html">Videos</a>
+      <a href="clientele.html">Clientele</a>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mainNav = document.getElementById("mainNav");
+
+    menuBtn.addEventListener("click", function () {
+      mainNav.classList.toggle("open");
+    });
+
+    // Mobile dropdown support
+    document.querySelectorAll(".has-dropdown > a").forEach(function(link){
+      link.addEventListener("click", function(e){
+        if(window.innerWidth <= 760){
+          const parent = this.parentElement;
+
+          if(this.getAttribute("href") === "#"){
+            e.preventDefault();
+          }
+
+          parent.classList.toggle("open");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

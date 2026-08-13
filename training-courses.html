@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Training Courses | EuroConform Affirma</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #444444;
+            background: #ffffff;
+        }
+
+        /* =========================
+           TOP BLUE LINE
+        ========================== */
+
+        body::before {
+            content: "";
+            display: block;
+            height: 3px;
+            background: #1264a3;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            width: 100%;
+            min-height: 135px;
+            display: flex;
+            align-items: center;
+            padding: 10px 4%;
+            background: #ffffff;
+        }
+
+        .logo {
+            width: 145px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links > a,
+        .nav-item > a {
+            color: #0061a8;
+            text-decoration: none;
+            font-size: 17px;
+            white-space: nowrap;
+        }
+
+        .nav-links > a:hover,
+        .nav-item > a:hover {
+            color: #003f70;
+        }
+
+
+        /* =========================
+           DROPDOWN
+        ========================== */
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item > a::after {
+            content: " ▾";
+            font-size: 11px;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 28px;
+            right: 0;
+            min-width: 190px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            z-index: 1000;
+        }
+
+        .nav-item:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 16px;
+            color: #0061a8;
+            text-decoration: none;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .dropdown a:hover {
+            background: #f3f3f3;
+            color: #003f70;
+        }
+
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .page {
+            width: 86%;
+            max-width: 1050px;
+            margin: 10px auto 80px;
+        }
+
+
+        /* =========================
+           PAGE TITLE
+        ========================== */
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 55px;
+        }
+
+        .title-line {
+            flex: 1;
+            height: 1px;
+            background: #c9c9c9;
+        }
+
+        h1 {
+            margin: 0;
+            color: #0864a8;
+            font-size: 42px;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+
+        /* =========================
+           INTRODUCTION
+        ========================== */
+
+        .intro {
+            text-align: center;
+            font-size: 21px;
+            color: #555555;
+            margin-bottom: 35px;
+        }
+
+
+        /* =========================
+           COURSE LINKS
+        ========================== */
+
+        .course-container {
+            width: 80%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .course-heading {
+            color: #0864a8;
+            font-size: 27px;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .course {
+            border-bottom: 1px solid #d0d0d0;
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .course:first-child {
+            border-top: 1px solid #d0d0d0;
+        }
+
+        .course a {
+            color: #0864a8;
+            font-size: 22px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .course a:hover {
+            color: #003f70;
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #1264a3;
+            color: #ffffff;
+            padding: 22px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 9px;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                min-height: auto;
+                flex-direction: column;
+                gap: 18px;
+                padding-bottom: 25px;
+            }
+
+            .nav-links {
+                margin-left: 0;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .page {
+                width: 92%;
+            }
+
+            h1 {
+                font-size: 34px;
+                white-space: normal;
+            }
+
+            .title-row {
+                gap: 12px;
+            }
+
+            .course-container {
+                width: 100%;
+            }
+
+            .course a {
+                font-size: 19px;
+            }
+
+            .intro {
+                font-size: 18px;
+            }
+
+            footer a {
+                display: inline-block;
+                margin: 5px 7px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<nav class="navbar">
+
+    <!-- Replace eca-logo.png if your logo has another filename -->
+
+    <a href="index.html">
+
+        <img
+            src="eca-logo.png"
+            alt="EuroConform Affirma"
+            class="logo"
+        >
+
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+
+        <a href="about.html">
+            About
+        </a>
+
+
+        <!-- TRAINING COURSES -->
+
+        <div class="nav-item">
+
+            <a href="training-courses.html">
+                Training Courses
+            </a>
+
+            <div class="dropdown">
+
+                <a href="ce-marking-course.html">
+                    CE Marking course
+                </a>
+
+                <a href="emc-design-course.html">
+                    EMC Design course
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <a href="books.html">
+            Books
+        </a>
+
+
+        <a href="ce-consulting.html">
+            CE Consulting
+        </a>
+
+
+        <a href="contact.html">
+            Contact Us
+        </a>
+
+
+        <!-- MORE -->
+
+        <div class="nav-item">
+
+            <a href="downloads.html">
+                More
+            </a>
+
+            <div class="dropdown">
+
+                <a href="downloads.html">
+                    Downloads
+                </a>
+
+                <a href="videos.html">
+                    Videos
+                </a>
+
+                <a href="clientele.html">
+                    Clientele
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     TRAINING COURSES CONTENT
+====================================================== -->
+
+<main class="page">
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="title-row">
+
+        <div class="title-line"></div>
+
+        <h1>
+            Training Courses
+        </h1>
+
+        <div class="title-line"></div>
+
+    </div>
+
+
+    <!-- INTRODUCTION -->
+
+    <p class="intro">
+        Click on the course to know more
+    </p>
+
+
+    <!-- COURSE LIST -->
+
+    <section class="course-container">
+
+
+
+
+
+        <!-- CE MARKING COURSE -->
+
+        <div class="course">
+
+            <a href="ce-marking-course.html">
+                CE Marking course
+            </a>
+
+        </div>
+
+
+        <!-- EMC DESIGN COURSE -->
+
+        <div class="course">
+
+            <a href="emc-design-course.html">
+                EMC Design course
+            </a>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    <a href="about.html">
+        About
+    </a>
+
+    <a href="training-courses.html">
+        Training Courses
+    </a>
+
+    <a href="books.html">
+        Books
+    </a>
+
+    <a href="ce-consulting.html">
+        CE Consulting
+    </a>
+
+    <a href="contact.html">
+        Contact Us
+    </a>
+
+    <a href="downloads.html">
+        Downloads
+    </a>
+
+    <a href="videos.html">
+        Videos
+    </a>
+
+    <a href="clientele.html">
+        Clientele
+    </a>
+
+</footer>
+
+
+</body>
+</html>

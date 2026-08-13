@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buy Books Here | EuroConform Affirma</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #444;
+            background: #fff;
+            line-height: 1.65;
+        }
+
+        /* =========================
+           TOP BLUE LINE
+        ========================== */
+
+        body::before {
+            content: "";
+            display: block;
+            height: 3px;
+            background: #1264a3;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            width: 100%;
+            min-height: 135px;
+            display: flex;
+            align-items: center;
+            padding: 10px 4%;
+            background: #fff;
+        }
+
+        .logo {
+            width: 145px;
+            height: auto;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links > a,
+        .nav-item > a {
+            color: #0061a8;
+            text-decoration: none;
+            font-size: 17px;
+            white-space: nowrap;
+        }
+
+        .nav-links > a:hover,
+        .nav-item > a:hover {
+            color: #003f70;
+        }
+
+        /* =========================
+           DROPDOWNS
+        ========================== */
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item > a::after {
+            content: " ▾";
+            font-size: 11px;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 28px;
+            right: 0;
+            min-width: 160px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            z-index: 1000;
+        }
+
+        .nav-item:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 15px;
+            color: #0061a8;
+            text-decoration: none;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .dropdown a:hover {
+            background: #f3f3f3;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .page {
+            width: 86%;
+            max-width: 1050px;
+            margin: 10px auto 70px;
+        }
+
+        /* Heading */
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 42px;
+        }
+
+        .title-line {
+            flex: 1;
+            height: 1px;
+            background: #c9c9c9;
+        }
+
+        h1 {
+            margin: 0;
+            color: #0864a8;
+            font-size: 42px;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* =========================
+           BOOK PRICES
+        ========================== */
+
+        .book-prices {
+            margin-bottom: 38px;
+        }
+
+        .book-price {
+            font-size: 19px;
+            margin: 8px 0;
+        }
+
+        .book-name {
+            color: #075fa5;
+            font-weight: 600;
+        }
+
+        .gst-note {
+            font-size: 17px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* =========================
+           SECTION HEADINGS
+        ========================== */
+
+        h2 {
+            color: #075fa5;
+            font-size: 27px;
+            font-weight: 600;
+            margin: 32px 0 10px;
+        }
+
+        /* =========================
+           QUICK BUY
+        ========================== */
+
+        .quick-buy {
+            background: #f3f3f3;
+            padding: 22px 25px;
+            margin: 15px 0 35px;
+        }
+
+        .quick-buy h2 {
+            margin-top: 0;
+        }
+
+        .webstore-button {
+            display: inline-block;
+            background: #1264a3;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 3px;
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 7px;
+        }
+
+        .webstore-button:hover {
+            background: #084d83;
+            text-decoration: none;
+        }
+
+        /* =========================
+           ALTERNATE WAY
+        ========================== */
+
+        .alternate {
+            margin-top: 20px;
+        }
+
+        .alternate p {
+            font-size: 18px;
+            margin: 8px 0 15px;
+        }
+
+        .email-link {
+            color: #005fa8;
+            text-decoration: underline;
+        }
+
+        .requirements {
+            margin-top: 10px;
+            padding-left: 25px;
+            font-size: 18px;
+        }
+
+        .requirements li {
+            margin-bottom: 8px;
+        }
+
+        /* =========================
+           PAYMENT DETAILS
+        ========================== */
+
+        .payment-box {
+            margin-top: 25px;
+            background: #f5f5f5;
+            padding: 20px 25px;
+            border-left: 4px solid #1264a3;
+        }
+
+        .payment-box strong {
+            color: #075fa5;
+        }
+
+        .upi {
+            font-size: 18px;
+        }
+
+        .upi-number {
+            color: #075fa5;
+            font-weight: bold;
+        }
+
+        /* =========================
+           SHIPPING
+        ========================== */
+
+        .shipping {
+            margin-top: 35px;
+        }
+
+        .shipping p {
+            font-size: 18px;
+            margin: 7px 0;
+        }
+
+        .shipping strong {
+            color: #075fa5;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #1264a3;
+            color: white;
+            padding: 22px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 9px;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                min-height: auto;
+                flex-direction: column;
+                gap: 18px;
+                padding-bottom: 25px;
+            }
+
+            .nav-links {
+                margin-left: 0;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .page {
+                width: 92%;
+            }
+
+            h1 {
+                font-size: 34px;
+                white-space: normal;
+            }
+
+            .title-row {
+                gap: 12px;
+            }
+
+            .book-price,
+            .alternate p,
+            .requirements,
+            .shipping p {
+                font-size: 16px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<nav class="navbar">
+
+    <!-- Change eca-logo.png if your logo has another filename -->
+    <a href="index.html">
+        <img src="eca-logo.png"
+             alt="EuroConform Affirma"
+             class="logo">
+    </a>
+
+    <div class="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="about.html">About</a>
+
+        <!-- Training Courses -->
+        <div class="nav-item">
+
+            <a href="training-courses.html">
+                Training Courses
+            </a>
+
+            <div class="dropdown">
+
+                <a href="ce-marking-course.html">
+                    CE Marking Course
+                </a>
+
+                <a href="emc-design-course.html">
+                    EMC Design Course
+                </a>
+
+                <a href="registration.html">
+                    Registration
+                </a>
+
+            </div>
+
+        </div>
+
+        <a href="books.html">
+            Books
+        </a>
+
+        <a href="ce-consulting.html">
+            CE Consulting
+        </a>
+
+        <a href="contact.html">
+            Contact Us
+        </a>
+
+        <!-- More -->
+        <div class="nav-item">
+
+            <a href="downloads.html">
+                More
+            </a>
+
+            <div class="dropdown">
+
+                <a href="downloads.html">
+                    Downloads
+                </a>
+
+                <a href="videos.html">
+                    Videos
+                </a>
+
+                <a href="clientele.html">
+                    Clientele
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     BUY BOOKS CONTENT
+====================================================== -->
+
+<main class="page">
+
+    <div class="title-row">
+
+        <div class="title-line"></div>
+
+        <h1>Buy Books Here</h1>
+
+        <div class="title-line"></div>
+
+    </div>
+
+
+    <!-- BOOK PRICES -->
+
+    <section class="book-prices">
+
+        <p class="book-price">
+            <span class="book-name">
+                A Practical Approach to Electromagnetic Compatibility
+            </span>
+            : Rs 900/-
+        </p>
+
+        <p class="book-price">
+            <span class="book-name">
+                CE Marking of Electrical and Electronic Products
+            </span>
+            : Rs 1000/-
+        </p>
+
+        <p class="book-price">
+            <span class="book-name">
+                A Compliance Guide to Electrical Safety
+            </span>
+            : Rs 800/-
+        </p>
+
+        <p class="gst-note">
+            (GST not applicable for books)
+        </p>
+
+    </section>
+
+
+    <!-- QUICK BUY -->
+
+    <section class="quick-buy">
+
+        <h2>QUICK BUY</h2>
+
+       <a href="https://pages.razorpay.com/stores/cemarkingbooks/product/li_R7BLfHhMndh0zS" 
+           class="webstore-button"
+           onclick="openWebstore(event)">
+            Click here to buy from our webstore
+        </a>
+
+    </section>
+
+
+    <!-- ALTERNATE WAY TO BUY -->
+
+    <section class="alternate">
+
+        <h2>ALTERNATE WAY TO BUY</h2>
+
+        <p>
+            Send a WhatsApp message to
+            <a class="email-link"
+               href="https://wa.me/918999825887"
+               target="_blank">
+                8999825887
+            </a>,
+            <a class="email-link"
+               href="https://wa.me/919422530843"
+               target="_blank">
+                9422530843
+            </a>
+            OR E-mail the following to
+        </p>
+
+        <p>
+
+            <a class="email-link"
+               href="mailto:euroaffirma@gmail.com">
+                euroaffirma@gmail.com
+            </a>,
+
+            <a class="email-link"
+               href="mailto:chetankathalay@gmail.com">
+                chetankathalay@gmail.com
+            </a>
+
+        </p>
+
+
+        <ul class="requirements">
+
+            <li>
+                Name of book.
+            </li>
+
+            <li>
+                Name of receiver with complete address with pincode,
+                mobile number and E-mail.
+            </li>
+
+            <li>
+                Screenshot of UPI payment to
+                <span class="upi-number">8999825887</span>
+                (UPI ID :
+                <strong>chetankathalay@okicici</strong>)
+                or scan QR code on the right.
+            </li>
+
+            <li>
+                Invoice will be sent along with the book.
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- PAYMENT INFORMATION -->
+
+    <section class="payment-box">
+
+        <div class="upi">
+            <strong>UPI Payment:</strong>
+            8999825887
+        </div>
+
+        <div class="upi">
+            <strong>UPI ID:</strong>
+            chetankathalay@okicici
+        </div>
+
+    </section>
+
+
+    <!-- SHIPPING -->
+
+    <section class="shipping">
+
+        <h2>Shipping Time :</h2>
+
+        <p>
+            <strong>Outside Pune :</strong>
+            4-5 days after receipt of payment
+            (add 2 days for N/E regions)
+        </p>
+
+        <p>
+            <strong>Within Pune City :</strong>
+            Same day delivery (order placed by 6:00pm)
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    <a href="about.html">
+        About
+    </a>
+
+    <a href="training-courses.html">
+        Training courses
+    </a>
+
+    <a href="books.html">
+        Books
+    </a>
+
+    <a href="ce-consulting.html">
+        CE Consulting
+    </a>
+
+    <a href="contact.html">
+        Contact Us
+    </a>
+
+    <a href="downloads.html">
+        Downloads
+    </a>
+
+    <a href="videos.html">
+        Videos
+    </a>
+
+    <a href="clientele.html">
+        Clientele
+    </a>
+
+</footer>
+
+
+<script>
+    function openWebstore(event) {
+
+        event.preventDefault();
+
+        /*
+         * Replace the URL below with your actual webstore URL.
+         * Example:
+         *
+         * window.location.href = "https://your-webstore-url.com";
+         */
+
+        alert(
+            "Please replace the webstore URL in buy-books.html with your actual webstore address."
+        );
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Practical Approach To Electromagnetic Compatibility | EuroConform Affirma</title>
+<style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #444;
+        background: #fff;
+        border-top: 3px solid #0b5fa5;
+        line-height: 1.75;
+    }
+
+    a { color: #0066b3; }
+    a:hover { color: #003f70; }
+
+    .header {
+        max-width: 1180px;
+        margin: 0 auto;
+        min-height: 145px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 22px 0;
+    }
+
+    .logo {
+        width: 135px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .navbar {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding-top: 5px;
+    }
+
+    .navbar a, .dropbtn {
+        text-decoration: none;
+        color: #005da8;
+        font-size: 17px;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .dropdown { position: relative; display: inline-block; }
+    .dropbtn::after { content: " ▾"; font-size: 13px; }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 30px;
+        min-width: 190px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0,0,0,.25);
+        z-index: 1000;
+    }
+
+    .dropdown-content a {
+        display: block;
+        padding: 10px 14px;
+        font-size: 16px;
+    }
+
+    .dropdown-content a:hover { background: #f1f1f1; }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    .page {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 5px 30px 70px;
+    }
+
+    .page-title {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: #075fa7;
+        text-align: center;
+        font-size: 38px;
+        line-height: 1.2;
+        font-weight: 700;
+        margin: 0 0 45px;
+    }
+
+    .page-title::before, .page-title::after {
+        content: "";
+        height: 1px;
+        background: #c9c9c9;
+        flex: 1;
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 55px;
+        align-items: start;
+    }
+
+    .book-tagline {
+        color: #075fa7;
+        font-size: 34px;
+        line-height: 1.25;
+        margin: 0 0 28px;
+        font-weight: 700;
+    }
+
+    .details {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .details strong { color: #3f3f3f; }
+
+    .action-links {
+        margin: 4px 0 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-weight: 600;
+    }
+
+    .book-image-box {
+        background: #f5f5f5;
+        text-align: left;
+        padding: 5px;
+    }
+
+    .book-image-box a { display: block; }
+    .book-image {
+        width: 100%;
+        display: block;
+        border: 1px solid #222;
+    }
+
+    .caption {
+        font-size: 16px;
+        padding: 8px 4px;
+        color: #444;
+    }
+
+    .description {
+        margin-top: 30px;
+        font-size: 17px;
+        line-height: 1.9;
+    }
+
+    .contents {
+        margin-top: 50px;
+        border-top: 1px solid #cfcfcf;
+        padding-top: 22px;
+    }
+
+    .section-title {
+        color: #075fa7;
+        text-align: center;
+        font-size: 32px;
+        margin: 0 0 25px;
+    }
+
+    .part-title {
+        color: #075fa7;
+        font-size: 25px;
+        margin: 30px 0 12px;
+    }
+
+    .chapter {
+        margin: 22px 0;
+    }
+
+    .chapter h3 {
+        color: #075fa7;
+        font-size: 20px;
+        margin: 0 0 8px;
+    }
+
+    .chapter ol {
+        margin: 0 0 0 28px;
+        padding-left: 25px;
+    }
+
+    .chapter li {
+        margin: 2px 0;
+        line-height: 1.5;
+        font-size: 16px;
+    }
+
+    .contact {
+        margin-top: 55px;
+        border-top: 1px solid #0b5fa5;
+        padding: 28px 10px;
+        text-align: center;
+    }
+
+    .contact h2 {
+        color: #075fa7;
+        font-size: 30px;
+        margin: 0 0 15px;
+    }
+
+    .footer {
+        background: #0b62a6;
+        color: #fff;
+        text-align: center;
+        padding: 22px 15px;
+        font-size: 15px;
+    }
+
+    .footer a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 8px;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+        .header { flex-direction: column; min-height: auto; padding-bottom: 20px; }
+        .logo { margin: 10px 0; }
+        .navbar { flex-wrap: wrap; justify-content: center; gap: 14px 20px; }
+        .hero { grid-template-columns: 1fr; }
+        .book-image-box { max-width: 360px; margin: 0 auto; }
+        .page-title { font-size: 30px; }
+        .book-tagline { font-size: 28px; }
+    }
+
+    @media (max-width: 600px) {
+        .page { padding-left: 18px; padding-right: 18px; }
+        .page-title { font-size: 25px; gap: 10px; }
+        .navbar a, .dropbtn { font-size: 15px; }
+        .chapter li { font-size: 15px; }
+    }
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <!-- Replace eca-logo.png with your existing ECA logo file -->
+    <a href="index.html">
+        <img src="eca-logo.png" alt="EuroConform Affirma" class="logo">
+    </a>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+
+        <div class="dropdown">
+            <span class="dropbtn">Training Courses</span>
+            <div class="dropdown-content">
+                <a href="ce-marking-course.html">CE Marking Course</a>
+                <a href="emc-testing-design.html">EMC Design Course</a>
+                <a href="registration.html">Registration</a>
+            </div>
+        </div>
+
+        <a href="books.html">Books</a>
+        <a href="ce-consulting.html">CE Consulting</a>
+        <a href="contact.html">Contact Us</a>
+
+        <div class="dropdown">
+            <span class="dropbtn">More</span>
+            <div class="dropdown-content">
+                <a href="downloads.html">Downloads</a>
+                <a href="videos.html">Videos</a>
+                <a href="clientele.html">Clientele</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="page">
+
+    <h1 class="page-title">
+        A Practical Approach To Electromagnetic Compatibility
+    </h1>
+
+    <section class="hero">
+
+        <div>
+            <h2 class="book-tagline">
+                A must have book for EMC test and design Engineers.
+            </h2>
+
+            <div class="details">
+                <p><strong>Pages : 404</strong><br>
+                <strong>Price : Rs 900/-</strong><br>
+                <strong>Edition: 2024.</strong><br>
+                <strong>Publisher : EMC Publications, Pune</strong><br>
+                <strong>Author : Chetan Kathalay - A distinguished Scientist and Director (Retd.) ETDC, Govt. of India, STQC Directorate, Pune.</strong></p>
+
+                <div class="action-links">
+                    <a href="author.html">Click here to know more about the author</a>
+                    <a href="emc-book-sample.pdf">Click here to view sample</a>
+                    <a href="mailto:euroaffirma@gmail.com?subject=Purchase%20-%20A%20Practical%20Approach%20To%20Electromagnetic%20Compatibility">Click here to buy a copy</a>
+                </div>
+            </div>
+
+            <div class="description">
+                <p>
+                    This book is intended for readers who are interested in the
+                    <strong>practical aspects</strong> of EMC testing and compliance rather than
+                    complicated mathematical theory and derivations. It has been written in such a
+                    way that the reader will be able to pick up the concepts and incorporate them
+                    right away in the design without worrying too much about theory. For the Indian
+                    manufacturer, it will not only save money involved in buying costly books by
+                    foreign authors but also spare them of incessant surfing on the internet
+                    (which only results in conflicting and confusing ideas).
+                </p>
+
+                <p>
+                    The book is conveniently divided into two parts.
+                </p>
+
+                <p>
+                    <strong>Part I</strong> of the book deals with fundamentals, standards and test
+                    methodologies. This part helps the reader to develop a thorough understanding of
+                    the EMI phenomenon, contents of EMC standards and details of EMC testing. It has
+                    six chapters namely EMC fundamentals, EMC Standards, Conducted Emission
+                    measurement, Radiated Emission measurement, Conducted Immunity testing and
+                    Radiated Immunity testing.
+                </p>
+
+                <p>
+                    <strong>Part II</strong> of the book has five chapters on EMC design namely Line
+                    Filtering, Shielding, PCB design, Grounding &amp; Bonding and Cable Selection &amp;
+                    Routing. These chapters will enable the reader to thoroughly understand all EMC
+                    design methodologies and encourage him/her to incorporate EMI suppression
+                    measures in the design stage itself. This will avoid costly retrofits at the
+                    eleventh hour which not only add to equipment cost but also lead to loss of
+                    precious time.
+                </p>
+
+                <p>
+                    And last but not the least, the book ends with an introduction to CE marking -
+                    a mandatory compliance mark placed on products intended for export to the
+                    European Union.
+                </p>
+            </div>
+        </div>
+
+        <aside class="book-image-box">
+            <a href="mailto:euroaffirma@gmail.com?subject=Purchase%20-%20A%20Practical%20Approach%20To%20Electromagnetic%20Compatibility">
+                <img src="emc-book-cover.jpg"
+                     alt="A Practical Approach To Electromagnetic Compatibility book cover"
+                     class="book-image">
+            </a>
+            <div class="caption">
+                best book on EMI/EMC, EMI/EMC book, EMI/EMC book India, buy EMI/EMC book, practical EMI/EMC book
+            </div>
+        </aside>
+
+    </section>
+
+    <section class="contents" id="contents">
+        <h2 class="section-title">CONTENTS</h2>
+
+        <h2 class="part-title">PART I</h2>
+
+        <div class="chapter">
+            <h3>CHAPTER 1 : INTRODUCTION TO EMI/EMC</h3>
+            <ol>
+                <li>1.1 WHAT IS EMI/RFI?</li>
+                <li>1.2 HISTORY OF EMI</li>
+                <li>1.3 THE PROBLEM OF EMI</li>
+                <li>1.4 EFFECTS OF EMI</li>
+                <li>1.5 NEED FOR EMC</li>
+                <li>1.6 REALISATION OF EMC</li>
+                <li>1.7 EMC TESTS AND MEASUREMENT</li>
+                <li>1.8 ELEMENTS OF EMI</li>
+                <li>1.9 COUPLING MECHANISMS</li>
+                <li>1.10 EMI VICTIMS</li>
+                <li>1.11 CONCLUSION</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 2 : EMC STANDARDS</h3>
+            <ol>
+                <li>2.1 INTRODUCTION</li>
+                <li>2.2 CONTENTS OF EMC STANDARDS</li>
+                <li>2.3 TYPES OF EMC STANDARDS</li>
+                <li>2.4 CIVILIAN EMC STANDARDS</li>
+                <li>2.4.1 International Electrotechnical Commission (IEC)</li>
+                <li>2.4.2 IEC EMC Standards</li>
+                <li>2.4.3 Type Of IEC Standards</li>
+                <li>2.4.3.2 Product Standards</li>
+                <li>2.4.3.3 Generic Standards</li>
+                <li>2.4.4 Basic Standards And TC-77</li>
+                <li>2.4.5 Overview Of IEC Basic Standards</li>
+                <li>2.4.6 IEC 61000-3-Series</li>
+                <li>2.4.7 IEC 61000-4 Series Of Basic Standards</li>
+                <li>2.4.8 IEC Generic Standards</li>
+                <li>2.4.9 CISPR Standards</li>
+                <li>2.4.12 Frequently Referred CISPR Standards</li>
+                <li>2.4.13 IEC Automotive Standards</li>
+                <li>2.4.14 Automotive Emission Standards</li>
+                <li>2.4.15 Automotive Susceptibility/Immunity Standards</li>
+                <li>2.4.16 Indian Standards (IS)</li>
+                <li>2.4.17 European Standards</li>
+                <li>2.4.18 CENELEC Historical Background</li>
+                <li>2.4.19 CENELEC Structure</li>
+                <li>2.4.20 Membership</li>
+                <li>2.4.21 Other European Standards Organizations</li>
+                <li>2.4.22 The Making Of An EN Standard</li>
+                <li>2.4.23 European EMC Standards</li>
+                <li>2.4.24 Federal Communications Commission (FCC) Standards</li>
+                <li>2.4.25 FCC Part 15: Radio Devices</li>
+                <li>2.4.26 FCC Part 18—Industrial, Scientific, And Medical Equipment</li>
+                <li>2.4.27 FCC Procedures For Showing Conformance</li>
+                <li>2.5 MILITARY EMC STANDARDS</li>
+                <li>2.6 INTRODUCTION TO EMC TESTING</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 3 : CONDUCTED EMISSION (CE) MEASUREMENT</h3>
+            <ol>
+                <li>3.1 INTRODUCTION</li>
+                <li>3.2 TEST SETUP</li>
+                <li>3.3 MEASUREMENT INSTRUMENTATION</li>
+                <li>3.4 EMI RECEIVER</li>
+                <li>3.5 RECEIVER STAGES IN DETAIL</li>
+                <li>3.5.1 I/P Attenuator</li>
+                <li>3.5.2 Pre-selector and RF amplifier</li>
+                <li>3.5.3 Mixer</li>
+                <li>3.5.4 IF Amplifier</li>
+                <li>3.5.5 Detectors</li>
+                <li>3.5.6 Peak Detector</li>
+                <li>3.5.7 Quasi-peak (QP) Detector</li>
+                <li>3.5.8 Average Detector</li>
+                <li>3.5.9 RMS Detector</li>
+                <li>3.5.10 RMS-average Detector</li>
+                <li>3.5.11 EMI Receiver Vs Spectrum Analyzer</li>
+                <li>3.6 UNITS OF MEASUREMENT</li>
+                <li>3.7 CONDUCTED EMISSION LIMITS</li>
+                <li>3.8 LABORATORY TEST SETUP</li>
+                <li>3.9 EUT CONFIGURATION</li>
+                <li>3.10 MEASUREMENT PROCEDURE</li>
+                <li>3.11 DISCONTINUOUS EMISSION OR CLICKS</li>
+                <li>3.12 MEASUREMENT OF CLICKS</li>
+                <li>3.13 LOW FREQUENCY CONDUCTED EMISSION: HARMONICS</li>
+                <li>3.14 LOW FREQUENCY CONDUCTED EMISSION: FLICKER</li>
+                <li>3.15 TEST REPORTS</li>
+                <li>3.16 REFERENCES</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 4 : RADIATED EMISSION (RE) MEASUREMENT</h3>
+            <ol>
+                <li>4.1 INTRODUCTION</li>
+                <li>4.2 BASIC TEST SETUP</li>
+                <li>4.3 MEASUREMENT INSTRUMENTATION</li>
+                <li>4.3.1 EMI Receiver</li>
+                <li>4.3.2 Antennas</li>
+                <li>4.3.3 Antenna Factor (AF)</li>
+                <li>4.4 UNITS OF MEASUREMENT</li>
+                <li>4.5 FREQUENCY RANGE OF MEASUREMENT</li>
+                <li>4.6 LIMITS</li>
+                <li>4.7 MEASUREMENT SITE</li>
+                <li>4.7.1 Open Area Test Site (OATS)</li>
+                <li>4.7.5 Anechoic Chambers</li>
+                <li>4.7.6 Transverse Electro-Magnetic (TEM) CELLS</li>
+                <li>4.8 RADIATED EMISSION MEASUREMENT PROCEDURE</li>
+                <li>4.9 DISTURBANCE POWER MEASUREMENT</li>
+                <li>4.10 NEAR FIELD EMISSION MEASUREMENT</li>
+                <li>4.11 TEST REPORTS</li>
+                <li>4.12 CONCLUSION</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 5 : CONDUCTED IMMUNITY/SUSCEPTIBILITY TESTING</h3>
+            <ol>
+                <li>5.1 INTRODUCTION</li>
+                <li>5.2 GENERAL TEST SETUP</li>
+                <li>5.3 ELECTRICAL FAST TRANSIENTS / BURST (EFT/B)</li>
+                <li>5.4 SURGE TESTING</li>
+                <li>5.5 CONDUCTED SUSCEPTIBILITY -- CONTINUOUS WAVE</li>
+                <li>5.6 ELECTROSTATIC DISCHARGE TEST</li>
+                <li>5.7 EVALUATION OF TEST RESULTS</li>
+                <li>5.8 TEST REPORT</li>
+                <li>5.9 CONCLUSION</li>
+            </ol>
+        </div>
+
+        <h2 class="part-title">PART II</h2>
+
+        <div class="chapter">
+            <h3>CHAPTER 6 : RADIATED SUSCEPTIBILITY/IMMUNITY TESTING</h3>
+            <ol>
+                <li>6.1 INTRODUCTION</li>
+                <li>6.2 GENERAL TEST SET-UP</li>
+                <li>6.3 SHIELDED ENCLOSURES</li>
+                <li>6.4 ANTENNAS</li>
+                <li>6.5 SIGNAL GENERATORS AND AMPLIFIERS</li>
+                <li>6.6 MEASURING EQUIPMENT</li>
+                <li>6.7 ANCILLARY EQUIPMENT</li>
+                <li>6.8 SEVERITY LEVELS AND FREQUENCY RANGES</li>
+                <li>6.9 FIELD CALIBRATION</li>
+                <li>6.10 TEST PROCEDURE</li>
+                <li>6.11 ALTERNATE TEST METHOD</li>
+                <li>6.12 TESTING IN A GTEM CELL</li>
+                <li>6.13 EVALUATION OF TEST RESULTS AND TEST REPORTS</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 7 : FILTERING</h3>
+            <ol>
+                <li>7.1 INTRODUCTION</li>
+                <li>7.2 FILTER TYPES</li>
+                <li>7.3 FILTER IMPEDANCE</li>
+                <li>7.4 POWER LINE FILTERS</li>
+                <li>7.5 BASIC ELEMENTS OF FILTERS</li>
+                <li>7.5.1 Common Mode Choke</li>
+                <li>7.5.5 X Capacitors</li>
+                <li>7.5.8 Y Capacitors</li>
+                <li>7.6 POWER LINE FILTER DESIGN</li>
+                <li>7.6.2 Filter design approach-1</li>
+                <li>7.6.3 Filter design approach-2</li>
+                <li>7.6.3.2 Values of common mode components</li>
+                <li>7.6.3.3 Determining differential mode (DM) attenuation</li>
+                <li>7.6.3.4 Values of differential mode components</li>
+                <li>7.7 OTHER FILTER COMPONENTS</li>
+                <li>7.7.1 Metal Oxide Varistors</li>
+                <li>7.7.2 Gas Discharge Tubes (GDT)</li>
+                <li>7.7.2.1 Working</li>
+                <li>7.7.3 Transient Voltage Suppressors (TVS) / Silicon Avalanche Suppressors (SAS)</li>
+                <li>7.7.4 Hybrid transient suppressors</li>
+                <li>7.8 TRANSIENT SUPPRESSIONS IN RELAYS AND MOTORS</li>
+                <li>7.9 MULTISTAGE POWER LINE FILTERS</li>
+                <li>7.10 FERRITES</li>
+                <li>7.11 FILTERS FOR DC LINES</li>
+                <li>7.12 FILTERS FOR DATA CABLES</li>
+                <li>7.13 FILTERED PIN CONNECTORS</li>
+                <li>7.14 FILTER INSTALLATION</li>
+                <li>7.15 FILTER PERFORMANCE EVALUATION</li>
+                <li>7.16 CONCLUSION</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 8 : SHIELDING</h3>
+            <ol>
+                <li>8.1 INTRODUCTION</li>
+                <li>8.2 MECHANISM OF RADIATION</li>
+                <li>8.3 SHIELDING MECHANISMS</li>
+                <li>8.4 CHOICE OF SHIELD MATERIAL</li>
+                <li>8.6 PENETRATIONS AND APERTURES</li>
+                <li>8.6.5 Ventilation Louvers And Holes</li>
+                <li>8.6.7 Keypad And Displays</li>
+                <li>8.7 LEAKAGES AT SEAMS</li>
+                <li>8.7.1 EMC Gaskets</li>
+                <li>8.7.7 Metallic Finger-Stock</li>
+                <li>8.7.10 Shielding For Connector Openings</li>
+                <li>8.7.11 Shielding Of Plastic Enclosures</li>
+                <li>8.8 SHIELDS FOR CABLES</li>
+                <li>8.9 CONCLUSION</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 9 : PCB DESIGN FOR EMC</h3>
+            <ol>
+                <li>9.1 NEED FOR EMC DESIGN AT PCB LEVEL</li>
+                <li>9.2 PRINTED CIRCUIT BOARD (PCB)</li>
+                <li>9.3 BOARD ZONING</li>
+                <li>9.4 ASPECTS OF A GOOD PCB DESIGN</li>
+                <li>9.5 COMMON IMPEDANCE COUPLING IN PCBs</li>
+                <li>9.6 GENERAL CONSIDERATIONS FOR A PCB</li>
+                <li>9.6.1 Supply entry</li>
+                <li>9.6.2 Entry of digital and analog inputs</li>
+                <li>9.6.3 Bypass capacitors</li>
+                <li>9.6.4 Supply distribution</li>
+                <li>9.6.5 Decoupling and bulk decoupling capacitors</li>
+                <li>9.6.6 Connecting load capacitors of crystal to microcontroller ground</li>
+                <li>9.7 MULTILAYER BOARD AND HIGH SPEED PCB DESIGN</li>
+                <li>9.8 MULTILAYER CONCEPTS</li>
+                <li>9.8.1 Board Stack-up</li>
+                <li>9.8.2 Power and ground planes</li>
+                <li>9.8.4 Reducing cross-talk – The 3W Rule</li>
+                <li>9.8.5 Guard traces</li>
+                <li>9.9 POWER AND GROUND PLANES</li>
+                <li>9.10 PLANE RESONANCE</li>
+                <li>9.11 RESONANCE BETWEEN PLANE PAIRS</li>
+                <li>9.13 HOLES AND DISCONTINUITIES IN GROUND PLANE</li>
+                <li>9.14 ANTIPAD DESIGN</li>
+                <li>9.15 ROUTING TRACES NEAR ANTIPADS AND SLOTS</li>
+                <li>9.16 PROBLEMS WITH SPLIT PLANE</li>
+                <li>9.17 WHEN TRACE CHANGES LAYERS</li>
+                <li>9.18 CONNECTING DEVICES TO PLANES</li>
+                <li>9.19 DECOUPLING CAPACITOR PLACEMENT</li>
+                <li>9.20 USING MULTIPLE DECAPS IN PARALLEL</li>
+                <li>9.21 DEVICE PLACEMENT</li>
+                <li>9.22 BOARD STACKING</li>
+                <li>9.22.3 Board stacking of eight layer PCB</li>
+                <li>9.22.2 Board stacking of six layer PCB</li>
+                <li>9.23 MICROVIA / HDI TECHNOLOGY</li>
+                <li>9.24 SEGREGATION</li>
+                <li>9.24.1 Segregation using filters</li>
+                <li>9.24.1.1 SMD filter components</li>
+                <li>9.24.1.2 RF reference</li>
+                <li>9.24.1.3 Filter for data lines</li>
+                <li>9.24.1.4 Filter for unshielded off board connector</li>
+                <li>9.24.2 Segregation using board level shielding</li>
+                <li>9.24.2.1 Interconnections to components inside a shielding can</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 10 : GROUNDING AND BONDING</h3>
+            <ol>
+                <li>10.1 INTRODUCTION</li>
+                <li>10.2 PURPOSE OF GROUNDING</li>
+                <li>10.3 STANDARDS REGARDING SAFETY GROUND</li>
+                <li>10.4 EQUIPMENT AND SYSTEM GROUNDING</li>
+                <li>10.5 TYPES OF GROUNDING</li>
+                <li>10.6 REDUCING COMMON GROUND IMPEDANCE COUPLING</li>
+                <li>10.7 GROUNDING OF CABLE SHIELDS</li>
+                <li>10.8 GROUNDING OF FARADAY SHIELDED TRANSFORMER</li>
+                <li>10.9 EARTH PITS</li>
+                <li>10.10 ELECTRICAL BONDING</li>
+                <li>10.10.1 Effects of improper bonding</li>
+                <li>10.10.2 Behaviour of a bond at radio frequencies</li>
+                <li>10.10.3 Types of bonding</li>
+                <li>10.10.4 Surface treatment</li>
+                <li>10.10.5 Mitigation of corrosion</li>
+                <li>10.10.6 Bonding practices</li>
+                <li>10.10.7 Bonding of protective earth wire</li>
+                <li>10.10.8 Bonding of internal protective earth wires</li>
+                <li>10.10.9 Bonding of mounting plate to the chassis/electronic cabinet</li>
+                <li>10.10.10 Bonding screened cables with connectors</li>
+                <li>10.10.11 Bonding screened cables that have no connectors</li>
+                <li>10.10.12 Bonding of connector panels</li>
+                <li>10.10.13 Bonding of connectors on connector panel</li>
+                <li>10.10.14 Bonding of metal cableways</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 11 : CABLE SELECTION AND ROUTING</h3>
+            <ol>
+                <li>11.1 Introduction</li>
+                <li>11.2 Cable Coupling Mechanisms</li>
+                <li>11.3 Running Cables In An Installation</li>
+                <li>11.4 Shape Of Cable Ways</li>
+                <li>11.5 Cable Classes</li>
+                <li>11.6 Type Of Cables For A Particular Class</li>
+                <li>11.7 Cable Segregation</li>
+                <li>11.8 Reducing Common Mode Coupling</li>
+                <li>11.9 Reducing Differential Mode Coupling</li>
+                <li>11.10 Cable Routing In An Electronics Control Panel</li>
+            </ol>
+        </div>
+
+        <div class="chapter">
+            <h3>CHAPTER 12 : CE MARKING</h3>
+            <ol>
+                <li>12.1 Introduction</li>
+                <li>12.2 The European Union Background</li>
+                <li>12.3 EU Institutional Structure</li>
+                <li>12.4 Type Of Legislative Actions</li>
+                <li>12.5 CE Marking And Other Marks</li>
+                <li>12.6 Essential Requirements Of CE Marking</li>
+                <li>12.7 The New Approach To Conformity</li>
+                <li>12.8 EU Directives</li>
+                <li>12.9 Harmonized European Standards</li>
+                <li>12.10 The Global Approach To Conformity</li>
+                <li>12.11 Notified Bodies</li>
+                <li>12.12 The CE Marking Procedure</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="contact">
+        <h2>Contact Us</h2>
+        <p>
+            For book purchase and enquiries, please contact:
+            <br>
+            <a href="mailto:euroaffirma@gmail.com">euroaffirma@gmail.com</a> |
+            <a href="mailto:chetankathalay@gmail.com">chetankathalay@gmail.com</a>
+            <br>
+            DM / WhatsApp: +91 8999825887
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="about.html">About</a>
+    <a href="training-courses.html">Training courses</a>
+    <a href="books.html">Books</a>
+    <a href="ce-consulting.html">CE Consulting</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="videos.html">Videos</a>
+    <a href="clientele.html">Clientele</a>
+</footer>
+
+</body>
+</html>

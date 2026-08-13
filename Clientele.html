@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clientele | EuroConform Affirma</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #444444;
+            background: #ffffff;
+        }
+
+        /* =========================
+           TOP BLUE LINE
+        ========================== */
+        body::before {
+            content: "";
+            display: block;
+            height: 3px;
+            background: #1264a3;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+        .navbar {
+            width: 100%;
+            min-height: 135px;
+            display: flex;
+            align-items: center;
+            padding: 10px 4%;
+            background: #ffffff;
+        }
+
+        .logo {
+            width: 145px;
+            height: auto;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .nav-links > a,
+        .nav-item > a {
+            color: #0061a8;
+            text-decoration: none;
+            font-size: 17px;
+            white-space: nowrap;
+        }
+
+        .nav-links > a:hover,
+        .nav-item > a:hover {
+            color: #003f70;
+        }
+
+        /* =========================
+           DROPDOWN
+        ========================== */
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item > a::after {
+            content: " ▾";
+            font-size: 12px;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 28px;
+            right: 0;
+            width: 145px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+            z-index: 1000;
+        }
+
+        .nav-item:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 13px 16px;
+            color: #0061a8;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .dropdown a:hover {
+            background: #f3f3f3;
+        }
+
+        /* =========================
+           MAIN PAGE
+        ========================== */
+        .page {
+            width: 86%;
+            max-width: 1080px;
+            margin: 10px auto 70px;
+        }
+
+        /* Heading with lines */
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 42px;
+        }
+
+        .title-line {
+            flex: 1;
+            height: 1px;
+            background: #c9c9c9;
+        }
+
+        h1 {
+            margin: 0;
+            color: #0864a8;
+            font-size: 42px;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* =========================
+           CLIENT LIST
+        ========================== */
+        .clients {
+            width: 100%;
+        }
+
+        .client {
+            margin-bottom: 28px;
+        }
+
+        .client-name {
+            color: #0864a8;
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .client-description {
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 0;
+            color: #444444;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+        footer {
+            background: #1264a3;
+            color: #ffffff;
+            padding: 22px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 9px;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+        @media (max-width: 800px) {
+
+            .navbar {
+                min-height: auto;
+                flex-direction: column;
+                gap: 18px;
+                padding-bottom: 25px;
+            }
+
+            .nav-links {
+                margin-left: 0;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .page {
+                width: 92%;
+            }
+
+            h1 {
+                font-size: 34px;
+                white-space: normal;
+            }
+
+            .title-row {
+                gap: 12px;
+            }
+
+            .client-name {
+                font-size: 19px;
+            }
+
+            .client-description {
+                font-size: 16px;
+            }
+
+            footer a {
+                display: inline-block;
+                margin: 5px 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<nav class="navbar">
+
+    <!-- Replace eca-logo.png if your logo has another filename -->
+    <a href="index.html">
+        <img src="eca-logo.png"
+             alt="EuroConform Affirma"
+             class="logo">
+    </a>
+
+    <div class="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="about.html">About</a>
+
+        <!-- TRAINING COURSES -->
+        <div class="nav-item">
+
+            <a href="#">Training Courses</a>
+
+            <div class="dropdown">
+
+                <a href="ce-marking-course.html">
+                    CE Marking Course
+                </a>
+
+                <a href="emc-design-course.html">
+                    EMC Design Course
+                </a>
+
+                <a href="registration.html">
+                    Registration
+                </a>
+
+            </div>
+
+        </div>
+
+        <a href="books.html">Books</a>
+
+        <a href="ce-consulting.html">
+            CE Consulting
+        </a>
+
+        <a href="contact.html">
+            Contact Us
+        </a>
+
+        <!-- MORE -->
+        <div class="nav-item">
+
+            <a href="downloads.html">
+                More
+            </a>
+
+            <div class="dropdown">
+
+                <a href="downloads.html">
+                    Downloads
+                </a>
+
+                <a href="videos.html">
+                    Videos
+                </a>
+
+                <a href="clientele.html">
+                    Clientele
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     CLIENTELE CONTENT
+====================================================== -->
+
+<main class="page">
+
+    <div class="title-row">
+
+        <div class="title-line"></div>
+
+        <h1>OUR ESTEEMED CLIENTS</h1>
+
+        <div class="title-line"></div>
+
+    </div>
+
+
+    <section class="clients">
+
+        <!-- 1 -->
+        <div class="client">
+
+            <div class="client-name">
+                Sosaley Technologies, Chennai
+            </div>
+
+            <p class="client-description">
+                CE Marking of Battery Management System used in
+                industrial/commercial premises.
+            </p>
+
+        </div>
+
+
+        <!-- 2 -->
+        <div class="client">
+
+            <div class="client-name">
+                AiDEA Labs, Chennai
+            </div>
+
+            <p class="client-description">
+                CE Marking of handheld Environment Monitoring System
+                used in laboratory applications.
+            </p>
+
+        </div>
+
+
+        <!-- 3 -->
+        <div class="client">
+
+            <div class="client-name">
+                Inditech Electrosystems, Pune
+            </div>
+
+            <p class="client-description">
+                CE Marking of Diode ORing Unit used in industrial
+                applications.
+            </p>
+
+        </div>
+
+
+        <!-- 4 -->
+        <div class="client">
+
+            <div class="client-name">
+                EATA Electronics, Mumbai
+            </div>
+
+            <p class="client-description">
+                CE Marking of Tea Vending Machine used in commercial
+                (Restaurant/Cafe) applications.
+            </p>
+
+        </div>
+
+
+        <!-- 5 -->
+        <div class="client">
+
+            <div class="client-name">
+                Pratham Technologies, Pune
+            </div>
+
+            <p class="client-description">
+                CE Marking of Paper Folding Machine used in industrial
+                applications.
+            </p>
+
+            <p class="client-description">
+                CE Marking of Surge Arrestor used in laboratory
+                applications.
+            </p>
+
+        </div>
+
+
+        <!-- 6 -->
+        <div class="client">
+
+            <div class="client-name">
+                SCR Elektroniks, Dombivli, Dist. Thane
+            </div>
+
+            <p class="client-description">
+                CE Marking of Millivolt Drop Tester used in laboratory
+                applications.
+            </p>
+
+            <p class="client-description">
+                CE Marking of Glow-wire Test Apparatus used in laboratory
+                applications.
+            </p>
+
+        </div>
+
+
+        <!-- 7 -->
+        <div class="client">
+
+            <div class="client-name">
+                Enpro Electronics, Pune
+            </div>
+
+            <p class="client-description">
+                Tailormade CE Marking course for Lubrication Skids and
+                similar equipment used in Explosive Atmospheres.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    <a href="about.html">About</a>
+
+    <a href="training-courses.html">
+        Training courses
+    </a>
+
+    <a href="books.html">
+        Books
+    </a>
+
+    <a href="ce-consulting.html">
+        CE Consulting
+    </a>
+
+    <a href="contact.html">
+        Contact Us
+    </a>
+
+    <a href="downloads.html">
+        Downloads
+    </a>
+
+    <a href="videos.html">
+        Videos
+    </a>
+
+    <a href="clientele.html">
+        Clientele
+    </a>
+
+</footer>
+
+</body>
+</html>

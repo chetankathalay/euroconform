@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downloads - EuroConform Affirma</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #444;
+        background: #fff;
+    }
+
+    /* Top blue line */
+    body::before {
+        content: "";
+        display: block;
+        height: 3px;
+        background: #1264a3;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        width: 100%;
+        min-height: 135px;
+        display: flex;
+        align-items: center;
+        padding: 10px 4%;
+        position: relative;
+    }
+
+    .logo {
+        width: 145px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .nav-links {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 34px;
+    }
+
+    .nav-links > a,
+    .nav-item > a {
+        text-decoration: none;
+        color: #0061a8;
+        font-size: 17px;
+        white-space: nowrap;
+    }
+
+    .nav-item {
+        position: relative;
+    }
+
+    .nav-item > a::after {
+        content: " ▾";
+        font-size: 12px;
+    }
+
+    /* More dropdown */
+    .dropdown {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 28px;
+        width: 122px;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+        z-index: 1000;
+    }
+
+    .nav-item:hover .dropdown {
+        display: block;
+    }
+
+    .dropdown a {
+        display: block;
+        padding: 14px 16px;
+        color: #0061a8;
+        text-decoration: none;
+        font-size: 16px;
+    }
+
+    .dropdown a:hover,
+    .dropdown a.active {
+        background: #f4f4f4;
+        color: #111;
+        text-decoration: underline;
+    }
+
+    /* PAGE */
+    .page {
+        width: 86%;
+        max-width: 1080px;
+        margin: 5px auto 70px;
+    }
+
+    .title-row {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 36px;
+    }
+
+    .title-line {
+        flex: 1;
+        height: 1px;
+        background: #c9c9c9;
+    }
+
+    h1 {
+        margin: 0;
+        color: #0864a8;
+        font-size: 50px;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .intro {
+        font-size: 18px;
+        line-height: 1.6;
+        margin: 0 auto 32px;
+        max-width: 820px;
+    }
+
+    .download-list {
+        width: 100%;
+    }
+
+    .download-row {
+        min-height: 64px;
+        background: #f4f4f4;
+        margin-bottom: 5px;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 17px;
+        color: #111;
+    }
+
+    .download-link {
+        color: #0064ad;
+        text-decoration: none;
+        font-size: 18px;
+        white-space: nowrap;
+    }
+
+    .download-link:hover {
+        text-decoration: underline;
+    }
+
+    .download-icon {
+        font-size: 18px;
+        margin-right: 7px;
+    }
+
+    /* FOOTER */
+    footer {
+        background: #1264a3;
+        color: white;
+        padding: 22px 20px;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    footer a {
+        color: white;
+        text-decoration: none;
+        margin: 0 9px;
+        font-size: 14px;
+    }
+
+    footer a:hover {
+        text-decoration: underline;
+    }
+
+    /* MOBILE */
+    @media (max-width: 800px) {
+        .navbar {
+            min-height: auto;
+            flex-direction: column;
+            gap: 18px;
+            padding-bottom: 25px;
+        }
+
+        .nav-links {
+            margin-left: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .page {
+            width: 92%;
+        }
+
+        h1 {
+            font-size: 38px;
+        }
+
+        .title-row {
+            gap: 12px;
+        }
+
+        .download-row {
+            padding: 14px;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .download-link {
+            font-size: 16px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <!-- Change this filename if your logo has a different filename -->
+    <a href="index.html">
+        <img src="eca-logo.png" alt="EuroConform Affirma" class="logo">
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+
+        <div class="nav-item">
+            <a href="#">Training Courses</a>
+            <div class="dropdown">
+                <a href="ce-marking-course.html">CE Marking Course</a>
+                <a href="emc-design-course.html">EMC Design Course</a>
+                <a href="registration.html">Registration</a>
+            </div>
+        </div>
+
+        <a href="books.html">Books</a>
+        <a href="ce-consulting.html">CE Consulting</a>
+        <a href="contact.html">Contact Us</a>
+
+        <div class="nav-item">
+            <a href="downloads.html">More</a>
+            <div class="dropdown">
+                <a class="active" href="downloads.html">Downloads</a>
+                <a href="videos.html">Videos</a>
+                <a href="clientele.html">Clientele</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<!-- DOWNLOADS CONTENT -->
+<main class="page">
+
+    <div class="title-row">
+        <div class="title-line"></div>
+        <h1>Downloads</h1>
+        <div class="title-line"></div>
+    </div>
+
+    <p class="intro">
+        Download book samples, publications, brochures, newsletters and more
+    </p>
+
+    <div class="download-list">
+
+        <div class="download-row">
+            <span>COURSE INFORMATION</span>
+            <a class="download-link"
+               href="downloads/COURSE%20INFORMATION.pdf"
+               download>
+                <span class="download-icon">⇩</span>Download
+            </a>
+        </div>
+
+        <div class="download-row">
+            <span>REGISTRATION FORM 25 AUGUST 2026</span>
+            <a class="download-link"
+               href="downloads/REGISTRATION%20FORM%2025%20AUGUST%202026.docx"
+               download>
+                <span class="download-icon">⇩</span>Download
+            </a>
+        </div>
+
+        <div class="download-row">
+            <span>SAMPLE COURSE SLIDES</span>
+            <a class="download-link"
+               href="downloads/SAMPLE%20COURSE%20SLIDES.pdf"
+               download>
+                <span class="download-icon">⇩</span>Download
+            </a>
+        </div>
+
+        <div class="download-row">
+            <span>CE MARKING BOOK  SAMPLE</span>
+            <a class="download-link"
+               href="downloads/CE_MARKING_BOOK _SAMPLE.pdf"
+               download>
+                <span class="download-icon">⇩</span>Download
+            </a>
+        </div>
+
+        <div class="download-row">
+            <span>EMC Design Book Sample</span>
+            <a class="download-link"
+               href="downloads/EMC%20Design%20Book%20Sample.pdf"
+               download>
+                <span class="download-icon">⇩</span>Download
+            </a>
+        </div>
+
+        <div class="download-row">
+            <span>SAFETY BOOK SAMPLE</span>
+            <a class="download-link"
+               href="downloads/SAFETY  BOOK SAMPLE.pdf"
+               download>
+                <span class="download-icon">⇩</span>Download
+            </a>
+        </div>
+
+    </div>
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    <a href="about.html">About</a>
+    <a href="training-courses.html">Training courses</a>
+    <a href="books.html">Books</a>
+    <a href="ce-consulting.html">CE Consulting</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="videos.html">Videos</a>
+    <a href="clientele.html">Clientele</a>
+</footer>
+
+</body>
+</html>
