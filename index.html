@@ -554,7 +554,35 @@
    
   </style>
 
+<style>
+  /* Keep navbar background white */
+  nav, .navbar, .nav-menu {
+    background-color: #ffffff;
+  }
 
+  /* Style each navbar link as a framed dark blue button */
+  nav a, .navbar a, .nav-menu a {
+    background-color: #0b2e59;      /* Dark blue button fill */
+    color: #ffffff !important;      /* Bold white text */
+    font-weight: 700;
+    border: 2px solid #051933;      /* Crisp darker frame border */
+    border-radius: 6px;             /* Slightly rounded corners */
+    padding: 8px 14px;              /* Button size/spacing */
+    margin: 0 4px;                  /* Space between buttons */
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); /* Subtle 3D button lift */
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+
+  /* Hover effect when pointing at a button */
+  nav a:hover, .navbar a:hover, .nav-menu a:hover {
+    background-color: #164b8a;      /* Lighter blue on hover */
+    border-color: #0b2e59;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+</style>
 
 
 
