@@ -405,55 +405,22 @@ textarea.form-field {
 <div>
     <h2>Drop us a line with your contact details</h2>
 
-    <form class="form-box" id="contactForm" action="https://formspree.io/f/meakrzdw" method="POST" enctype="multipart/form-data">
-
-        <input
-            type="text"
-            id="name"
-            name="name"
-            class="form-field"
-            placeholder="Name"
-            required
-        >
-
-        <input
-            type="email"
-            id="email"
-            name="email"
-            class="form-field"
-            placeholder="Email*"
-            required
-        >
-
-        <textarea
-            id="message"
-            name="message"
-            class="form-field"
-            placeholder="Message"
-            required
-        ></textarea>
-
-        <div class="attach-row">
-            <label class="file-label" for="fileInput">
-                <span>↗</span> Attach product &amp; company info
-            </label>
-
-            <span class="attachment-count" id="attachmentCount">
-                Attachments (0)
-            </span>
-
-            <input
-                type="file"
-                id="fileInput"
-                name="upload"
-                multiple
-                accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt"
-            >
-        </div>
-
-        <button type="submit" class="send-button">Send</button>
-    </form>
-</div>
+    <form
+  action="https://formspree.io/f/meakrzdw"
+  method="POST"
+>
+  <label>
+    Your email:
+    <input type="email" name="email">
+  </label>
+  <label>
+    Your message:
+    <textarea name="message"></textarea>
+  </label>
+  <!-- your other form fields go here -->
+  <button type="submit">Send</button>
+</form>
+    </div>
 
 
 
