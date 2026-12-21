@@ -555,19 +555,35 @@
   </style>
 
   <style>
-.navbar a:not(.logo) {
-  font-weight: bold;
-  background-color: #0B63A8;
-  color: #ffffff !important;
-  border: 2px solid #051933;
-  border-radius: 6px;
-  padding: 8px 8px;
-  text-decoration: none;
+.navbar {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
+  background-color: #ffffff;
+}
+
+.navbar a {
+  font-weight: bold;
+  background-color: #0b63a8;      /* Exact blue from your image */
+  color: #ffffff !important;      /* Bold white text */
+  border: 2px solid #084a7e;      /* Slightly darker blue frame */
+  border-radius: 6px;             /* Rounded corners like your image */
+  padding: 8px 14px;
+  text-decoration: none;
   display: inline-block;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
+
+.navbar a:hover {
+  background-color: #084a7e;      /* Darker shade when hovering */
+  border-color: #063860;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
 </style>
 
 
