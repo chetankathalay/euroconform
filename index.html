@@ -564,21 +564,42 @@
   background-color: #ffffff;
 }
 
-.navbar a {
+/* Keeps the menu buttons tightly grouped together */
+.navbar nav,
+.navbar ul,
+.navbar .nav-links,
+.navbar .nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 3px;                       /* Very tight spacing between buttons */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Styles ONLY the menu links—leaves your logo & company name untouched */
+.navbar nav a,
+.navbar ul a,
+.navbar .nav-links a,
+.navbar .nav-menu a {
   font-weight: bold;
   background-color: #0b63a8;      /* Exact blue from your image */
   color: #ffffff !important;      /* Bold white text */
-  border: 2px solid #084a7e;      /* Slightly darker blue frame */
-  border-radius: 6px;             /* Rounded corners like your image */
-  padding: 8px 14px;
+  border: 2px solid #084a7e;      /* Darker blue frame */
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 0;
   text-decoration: none;
   display: inline-block;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.navbar a:hover {
-  background-color: #084a7e;      /* Darker shade when hovering */
+.navbar nav a:hover,
+.navbar ul a:hover,
+.navbar .nav-links a:hover,
+.navbar .nav-menu a:hover {
+  background-color: #084a7e;
   border-color: #063860;
   color: #ffffff !important;
   transform: translateY(-1px);
