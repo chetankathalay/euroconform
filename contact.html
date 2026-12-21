@@ -400,64 +400,59 @@ textarea.form-field {
 
     <section class="contact-grid">
 
-        <!-- LEFT: CONTACT FORM -->
-        <div>
-            <h2>Drop us a line with your contact details</h2>
+       <!-- LEFT: CONTACT FORM -->
+<div>
+    <h2>Drop us a line with your contact details</h2>
 
-            <form class="form-box" id="contactForm">
+    <form class="form-box" id="contactForm" action="https://formspree.io/f/meakrzdw" method="POST" enctype="multipart/form-data">
 
-                <input
-                    type="text"
-                    id="name"
-                    class="form-field"
-                    placeholder="Name"
-                    required
-                >
+        <input
+            type="text"
+            id="name"
+            name="name"
+            class="form-field"
+            placeholder="Name"
+            required
+        >
 
-                <input
-                    type="email"
-                    id="email"
-                    class="form-field"
-                    placeholder="Email*"
-                    required
-                >
+        <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-field"
+            placeholder="Email*"
+            required
+        >
 
-                <textarea
-                    id="message"
-                    class="form-field"
-                    placeholder="Message"
-                    required
-                ></textarea>
+        <textarea
+            id="message"
+            name="message"
+            class="form-field"
+            placeholder="Message"
+            required
+        ></textarea>
 
-                <div class="attach-row">
-                    <label class="file-label" for="fileInput">
-                        <span>↗</span> Attach product &amp; company info
-                    </label>
+        <div class="attach-row">
+            <label class="file-label" for="fileInput">
+                <span>↗</span> Attach product &amp; company info
+            </label>
 
-                    <span class="attachment-count" id="attachmentCount">
-                        Attachments (0)
-                    </span>
+            <span class="attachment-count" id="attachmentCount">
+                Attachments (0)
+            </span>
 
-                    <input
-                        type="file"
-                        id="fileInput"
-                        multiple
-                        accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt"
-                    >
-                </div>
-
-                <button type="submit" class="send-button">Send</button>
-
-                <div class="recaptcha-note">
-                    This site is protected by reCAPTCHA and the Google
-                    <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>
-                    and
-                    <a href="https://policies.google.com/terms" target="_blank">Terms of Service</a>
-                    apply.
-                </div>
-
-            </form>
+            <input
+                type="file"
+                id="fileInput"
+                name="upload"
+                multiple
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt"
+            >
         </div>
+
+        <button type="submit" class="send-button">Send</button>
+    </form>
+</div>
 
         <!-- RIGHT: CONTACT INFORMATION -->
         <div class="right-column">
